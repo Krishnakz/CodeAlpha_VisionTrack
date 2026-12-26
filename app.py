@@ -24,7 +24,7 @@ def show_report(rows):
     b.metric("Classes", len(stats["classes"]))
     c.metric("Unique track IDs", stats["unique_tracks"])
     if stats["classes"]:
-        st.bar_chart(stats["classes"], x_label="Object class", y_label="Observations")
+        st.bar_chart({"Object class":list(stats["classes"]), "Observations":list(stats["classes"].values())}, x="Object class", y="Observations")
     st.download_button("Download detection CSV", csv_report(rows), "detections.csv", "text/csv")
 
 if mode == "Camera snapshot":
